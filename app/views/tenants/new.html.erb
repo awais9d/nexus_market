@@ -1,0 +1,25 @@
+<h1>New Tenant</h1>
+
+<%= form_with model: @tenant, local: true do |form| %>
+  <% if @tenant.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@tenant.errors.count, "error") %> prohibited this tenant from being saved:</h4>
+      <ul>
+        <% @tenant.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.submit "Create Tenant", class: "btn btn-primary" %>
+    <%= link_to "Cancel", tenants_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
+

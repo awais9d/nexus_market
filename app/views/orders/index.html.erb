@@ -1,0 +1,33 @@
+<h1>Orders</h1>
+
+<% if @orders.any? %>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td>#<%= order.id %></td>
+            <td><%= order.created_at.strftime("%B %d, %Y") %></td>
+            <td>$<%= '%.2f' % (order.total_cents / 100.0) %></td>
+            <td><span class="badge bg-success"><%= order.status.titleize %></span></td>
+            <td>
+              <%= link_to "View", order_path(order), class: "btn btn-sm btn-primary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p>No orders yet.</p>
+<% end %>
+

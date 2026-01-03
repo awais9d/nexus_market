@@ -1,0 +1,35 @@
+<h1>Products</h1>
+
+<% if current_user.shop_owner? %>
+  <%= link_to "New Product", new_product_path, class: "btn btn-primary mb-3" %>
+<% end %>
+
+<% if @products.any? %>
+  <div class="row">
+    <% @products.each do |product| %>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text">
+              <strong>Price:</strong> $<%= '%.2f' % (product.price_cents / 100.0) %><br>
+              <strong>Stock:</strong> <%= product.stock_quantity %>
+            </p>
+            
+            <% if current_user.shop_owner? %>
+              <%= link_to "Edit", edit_product_path(product), class: "btn btn-sm btn-warning" %>
+              <%= button_to "Delete", product_path(product), method: :delete, 
+                  data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <% elsif current_user.customer? && product.stock_quantity > 0 %>
+              <%= link_to "View Details", product_path(product), class: "btn btn-sm btn-primary" %>
+            <% elsif current_user.customer? %>
+              <button class="btn btn-sm btn-secondary" disabled>Out of Stock</button>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>No products available.</p>
+<% end %>

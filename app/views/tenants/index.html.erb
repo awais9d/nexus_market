@@ -1,0 +1,31 @@
+<h1>Tenants</h1>
+
+<%= link_to "New Tenant", new_tenant_path, class: "btn btn-primary mb-3" %>
+
+<% if @tenants.any? %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tenants.each do |tenant| %>
+        <tr>
+          <td><%= tenant.id %></td>
+          <td><%= tenant.name %></td>
+          <td><%= tenant.created_at.strftime("%B %d, %Y") %></td>
+          <td>
+            <%= link_to "View", tenant_path(tenant), class: "btn btn-sm btn-primary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No tenants yet.</p>
+<% end %>
+

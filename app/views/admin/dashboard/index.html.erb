@@ -1,0 +1,86 @@
+<h1>Admin Dashboard</h1>
+
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card text-white bg-primary">
+      <div class="card-body">
+        <h5 class="card-title">Total Revenue</h5>
+        <h2>$<%= '%.2f' % (@total_revenue / 100.0) %></h2>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-3">
+    <div class="card text-white bg-success">
+      <div class="card-body">
+        <h5 class="card-title">Platform Fees</h5>
+        <h2>$<%= '%.2f' % (@total_platform_fees / 100.0) %></h2>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-3">
+    <div class="card text-white bg-info">
+      <div class="card-body">
+        <h5 class="card-title">Total Orders</h5>
+        <h2><%= @total_orders %></h2>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-3">
+    <div class="card text-white bg-warning">
+      <div class="card-body">
+        <h5 class="card-title">Total Tenants</h5>
+        <h2><%= @total_tenants %></h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <h3>Revenue by Tenant</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Tenant</th>
+          <th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @revenue_by_tenant.each do |tenant_name, revenue| %>
+          <tr>
+            <td><%= tenant_name %></td>
+            <td>$<%= '%.2f' % (revenue / 100.0) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="col-md-6">
+    <h3>Recent Orders</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Tenant</th>
+          <th>Total</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_orders.each do |order| %>
+          <tr>
+            <td>#<%= order.id %></td>
+            <td><%= order.tenant.name %></td>
+            <td>$<%= '%.2f' % (order.total_cents / 100.0) %></td>
+            <td><%= order.created_at.strftime("%b %d, %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
